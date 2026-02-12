@@ -1,0 +1,43 @@
+#include <iostream>
+using namespace std;
+
+class Price {
+private:
+    int eur;
+    int ct;
+public:
+    void set(int e, int c) {
+        eur = e + c / 100;   
+        ct = c % 100;
+        if (ct < 0) {
+            ct += 100;
+            eur--;
+        }
+    }
+    int getEur() { return eur; }
+    int getCt() { return ct; }
+    void print() {
+        cout << eur << ".";
+        if (ct < 10) cout << "0";  
+        cout << ct << " EUR" << endl;
+    }
+};
+int main() {
+    Price p;
+    cout << "Normal price: ";
+    p.set(12, 3);
+    p.print();   
+
+    cout << "More than 100 cents: ";
+    p.set(5, 150);
+    p.print();   
+    cout << "Negative cents: ";
+    p.set(10, -30);
+    p.print();  
+
+    cout << "Using getters: ";
+    cout << p.getEur() << " euros and "
+         << p.getCt() << " cents" << endl;
+
+    return 0;
+}
